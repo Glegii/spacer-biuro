@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wirtualny spacer po biurze wedo</title>
+<meta name="description" content="Zajrzyj do biura wedo: interaktywny spacer 360° po sali konferencyjnej, strefie lounge, kuchni i pokojach zespołu.">
+<meta name="theme-color" content="#15171b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l10 15-10 15L6 16z' fill='%23426ac0'/%3E%3C/svg%3E">
+<link rel="preload" href="czcionki/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="panoramy/lounge-1/0.webp?v=4" as="image" type="image/webp" crossorigin>
+<link rel="stylesheet" href="css/spacer.css?v=13">
+</head>
+<body>
+<main id="spacer" data-stan="start">
+  <h1 class="ukryj">Wirtualny spacer po biurze wedo</h1>
+  <div id="pano" aria-label="Widok 360 stopni. Przeciągnij lub użyj strzałek, aby się rozejrzeć."></div>
+
+  <section id="intro" aria-labelledby="intro-tytul">
+    <div class="intro-tresc">
+      <p class="znak" aria-hidden="true">wedo</p>
+      <h2 id="intro-tytul">Zajrzyj do naszego biura</h2>
+      <p class="intro-opis">Spacer 360° po dziesięciu miejscach: od sali konferencyjnej, przez lounge, po kuchnię i pokoje zespołu.</p>
+      <button type="button" id="start" class="glowny">Zacznij spacer</button>
+    </div>
+  </section>
+
+  <div class="tabliczka"><span class="znak">wedo</span><span class="tabliczka-opis">Wirtualny spacer</span></div>
+
+  <div class="narzedzia" role="toolbar" aria-label="Narzędzia widoku">
+    <button type="button" id="b-lista" aria-expanded="false" aria-controls="lista">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Pomieszczenia</span></button>
+    <button type="button" id="b-plan" aria-expanded="false" aria-controls="plan" aria-label="Mapa biura">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 11h7M10 4v4M14 20v-7h7"/></svg><span>Mapa</span></button>
+    <button type="button" id="b-minus" class="tylko-ikona zoom" aria-label="Oddal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button type="button" id="b-plus" class="tylko-ikona zoom" aria-label="Przybliż">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button type="button" id="b-ekran" class="tylko-ikona" aria-label="Pełny ekran" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="e-wejdz" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="e-wyjdz" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+  </div>
+
+  <nav id="lista" aria-label="Pomieszczenia" hidden>
+    <div class="lista-glowa"><h2>Pomieszczenia</h2>
+      <button type="button" id="b-zamknij" class="tylko-ikona" aria-label="Zamknij listę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ul id="lista-pokoje"></ul>
+  </nav>
+
+  <aside id="plan" aria-labelledby="plan-tytul" hidden>
+    <div class="plan-glowa"><h2 id="plan-tytul">Mapa biura</h2>
+      <button type="button" id="b-mapa-zamknij" aria-label="Zamknij mapę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="mapa3d" hidden><canvas id="mapa-plotno" aria-label="Trójwymiarowa mapa biura z zaznaczonym położeniem"></canvas><div id="mapa-etykiety"></div></div>
+    <svg id="plan-svg" role="group" aria-label="Schemat biura z zaznaczonym położeniem"></svg>
+    <div class="plan-stopka"><p id="plan-podpis"></p>
+      <button type="button" id="b-mapa-duza" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><span>Powiększ</span></button></div>
+    <div class="mapa-sterowanie" role="toolbar" aria-label="Sterowanie mapą">
+      <button type="button" data-mapa="lewo" aria-label="Obróć mapę w lewo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.6 10A7.5 7.5 0 1 1 5 14.5"/></svg></button>
+      <button type="button" data-mapa="prawo" aria-label="Obróć mapę w prawo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v5h-5M18.4 10A7.5 7.5 0 1 0 19 14.5"/></svg></button>
+      <button type="button" data-mapa="minus" aria-label="Oddal mapę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-mapa="plus" aria-label="Przybliż mapę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button type="button" data-mapa="reset" class="z-tekstem">Ustaw od nowa</button>
+    </div>
+  </aside>
+
+  <p id="podpowiedz" role="status"></p>
+
+  <div class="pasek">
+    <button type="button" id="b-wstecz" aria-label="Poprzedni przystanek">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="pasek-opis" aria-live="polite"><strong id="nazwa"></strong><span id="opis"></span></div>
+    <button type="button" id="b-dalej"><span id="dalej-tekst">Dalej</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <div id="blad" role="alert" hidden></div>
+</main>
+<noscript><p style="padding:2rem;font-family:sans-serif">Wirtualny spacer wymaga włączonej obsługi JavaScript.</p></noscript>
+<script>
+  // plik otwarty z dysku lub w podglądzie pliku: przeglądarka nie wpuści zdjęć 360°, więc mówimy, co zrobić
+  if (!/^https?:$/.test(location.protocol)) {
+    var blad = document.getElementById('blad');
+    blad.innerHTML = '<p>Zdjęcia 360° nie wczytają się z pliku otwartego bezpośrednio.</p><p>Uruchom <code>podglad.cmd</code> z folderu projektu albo wrzuć stronę na serwer.</p>';
+    blad.hidden = false;
+  }
+</script>
+<script src="lib/marzipano.js"></script>
+<script src="js/dane.js?v=5"></script>
+<script src="js/model.js?v=13"></script>
+<script src="js/mapa3d.js?v=13"></script>
+<script src="js/spacer.js?v=13"></script>
+</body>
+</html>
